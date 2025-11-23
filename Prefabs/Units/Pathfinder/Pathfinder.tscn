@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://d1fiwmp4yqou0"]
+
+[ext_resource type="Script" path="res://Prefabs/Units/Pathfinder/pathfinder.gd" id="1_212qv"]
+[ext_resource type="Texture2D" uid="uid://dt7a3qdcntcfb" path="res://Resources/Sprites/Units/minion.png" id="2_gwwge"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e3il"]
+radius = 19.6023
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cpy0"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(84, 55, 965, 950)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_80imx"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(84, 55, 965, 950)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ww6oa"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(1049, 55, 965, 950)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wr0o7"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(2014, 55, 965, 950)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbbli"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(84, 1005, 965, 950)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nacgq"]
+atlas = ExtResource("2_gwwge")
+region = Rect2(1049, 1005, 965, 950)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eft6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cpy0")
+}],
+"loop": true,
+"name": &"pathfinder_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_80imx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ww6oa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wr0o7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbbli")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nacgq")
+}],
+"loop": true,
+"name": &"pathfinder_run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_poo1o"]
+radius = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hpm4n"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d1rr4"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[node name="Pathfinder" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_212qv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(21.5, 21)
+shape = SubResource("CircleShape2D_6e3il")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(22, 20)
+scale = Vector2(0.039, 0.0438889)
+sprite_frames = SubResource("SpriteFrames_6eft6")
+animation = &"pathfinder_idle"
+frame_progress = 0.582484
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(22, 21)
+shape = SubResource("CircleShape2D_poo1o")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_right = 90.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.498104, 0.241161)
+size_flags_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_hpm4n")
+theme_override_styles/fill = SubResource("StyleBoxFlat_d1rr4")
+value = 100.0
+show_percentage = false

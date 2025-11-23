@@ -1,0 +1,90 @@
+[gd_scene load_steps=11 format=3 uid="uid://b0bve0mupyli1"]
+
+[ext_resource type="Script" path="res://Prefabs/Units/Tank/tank.gd" id="1_swrgj"]
+[ext_resource type="Texture2D" uid="uid://bqnxm4mju6d0o" path="res://Resources/Sprites/Units/tank.png" id="2_w6jy7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e3il"]
+radius = 19.6023
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m25ma"]
+atlas = ExtResource("2_w6jy7")
+region = Rect2(0, 0, 1240, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e5mbm"]
+atlas = ExtResource("2_w6jy7")
+region = Rect2(0, 0, 1240, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3ubjf"]
+atlas = ExtResource("2_w6jy7")
+region = Rect2(1240, 0, 1240, 3508)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eft6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m25ma")
+}],
+"loop": true,
+"name": &"tank_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e5mbm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3ubjf")
+}],
+"loop": true,
+"name": &"tank_run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_poo1o"]
+radius = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wy7q7"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s0a8i"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[node name="Tank" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_swrgj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(21.5, 21)
+scale = Vector2(1.32, 2.24)
+shape = SubResource("CircleShape2D_6e3il")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(22, 20)
+scale = Vector2(0.039, 0.0438889)
+sprite_frames = SubResource("SpriteFrames_6eft6")
+animation = &"tank_run"
+frame_progress = 0.238593
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(22, 21)
+scale = Vector2(1.24, 2.2)
+shape = SubResource("CircleShape2D_poo1o")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -30.0
+offset_right = 91.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.498104, 0.241161)
+size_flags_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_wy7q7")
+theme_override_styles/fill = SubResource("StyleBoxFlat_s0a8i")
+value = 100.0
+show_percentage = false

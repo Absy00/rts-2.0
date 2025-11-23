@@ -1,0 +1,108 @@
+[gd_scene load_steps=10 format=3 uid="uid://bn1w3ups4socc"]
+
+[ext_resource type="Script" path="res://Prefabs/Menus/story.gd" id="1_q0eqp"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="2_6t53d"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_tbrtg"]
+[ext_resource type="Texture2D" uid="uid://kidr0vcb228r" path="res://Resources/Sprites/Enemies/rts__1_-removebg-preview.png" id="4_7px8y"]
+[ext_resource type="Texture2D" uid="uid://bosp5lmgg4p48" path="res://Resources/Sprites/Icons/image-removebg-preview (1).png" id="5_c540y"]
+[ext_resource type="Texture2D" uid="uid://chyx3x4auhnnl" path="res://Resources/Sprites/Icons/twink.png" id="6_jqhxn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("3_tbrtg")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("3_tbrtg")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("3_tbrtg")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_q0eqp")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_6t53d")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 764.0
+offset_top = 93.0
+offset_right = 1574.0
+offset_bottom = 656.0
+text = "Arvi: Urodzona w 1406 roku, pierworodna królewska córka, dowódczyni Wielkiej Ewakuacji oraz   doświadczona wojowniczka.
+W chwili wybuchu plagi miała zaledwie piętnaście lat. Trzy lata później objęła dowództwo nad oddziałami Czyścicieli Mutacji – wybrana jednostka wojskowa przez Avri pilnującej, by zaraza nie rozprzestrzeniała się w stolicy.
+Broniła miasta przez siedem lat, aż do tragicznej ewakuacji, podczas której z jej winy rodzice zostali zarażeni. Przypomniała sobie wówczas przysięgę daną ojcu – że jeśli kiedykolwiek zostanie zainfekowany, osobiście go zabije, by mutacja go nie przejęła. Przysięgi dotrzymała.
+Po śmierci pary królewskiej Rada Regencyjna podjęła decyzję o rozpoczęciu Wielkiej Ewakuacji, mianując Arvi dowódcą operacji. Wszystko przebiegało sprawnie do chwili, gdy porwano jej brata – następcę tronu. Wyruszyła wówczas na Nieznane Stepy, aby go odnaleźć.
+
+Birkart: Najwyższy biskup bogini Nauki i Postępu – głównego bóstwa panteonu cywilizowanych ludzi. Przez dwadzieścia lat wiernie służył królowi radą, wiedzą i mieczem.
+Pięć lat przed Wielką Ewakuacją zaginął podczas ekspedycji naukowej do jaskiń, gdzie według plotek narodziła się plaga. W stolicy uznano go za męczennika. W rzeczywistości przeżył i odrodził się jako najwyższy kapłan Mutacji.
+Powrócił do stolicy w tłumie uchodźców i rozpoczął realizację planu przejęcia królestwa dla swojej nowej pani. Udało mu się doprowadzić do śmierci pary królewskiej oraz porwać młodego następcę tronu w trakcie ewakuacji.
+
+Trust: Następca tronu, w chwili śmierci rodziców miał zaledwie trzynaście lat. Do czasu osiągnięcia pełnoletności królestwem rządzi Rada Regencyjna złożona z arystokracji i kapłanów. Trust został porwany przez Birkarta w dniu planowanego wyjazdu na bezpieczne wyspy.
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1149.0
+offset_top = 823.0
+offset_right = 1197.0
+offset_bottom = 864.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Wróć
+"
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1548.0
+offset_top = 97.0
+offset_right = 2142.0
+offset_bottom = 517.0
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_7px8y")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1606.0
+offset_top = 378.0
+offset_right = 1971.0
+offset_bottom = 1061.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("5_c540y")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1113.0
+offset_top = 663.0
+offset_right = 3033.0
+offset_bottom = 1743.0
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_jqhxn")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

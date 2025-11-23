@@ -1,0 +1,80 @@
+[gd_scene load_steps=11 format=3 uid="uid://bx4pt3yd8nuqt"]
+
+[ext_resource type="Texture2D" uid="uid://cs5jop5p3yn17" path="res://Resources/Sprites/Buildings/Upgrade/zielone1.png" id="1_lx4oq"]
+[ext_resource type="Texture2D" uid="uid://cvgkbv08x8ccu" path="res://Resources/Sprites/Buildings/Upgrade/zielone2.png" id="2_i3foi"]
+[ext_resource type="Texture2D" uid="uid://bw7l4pwdve6pf" path="res://Resources/Sprites/Buildings/Upgrade/zielone3.png" id="3_lqws7"]
+[ext_resource type="Script" path="res://scripts/main_player_building.gd" id="4_3fab4"]
+[ext_resource type="Texture2D" uid="uid://bh65kimc4gtmy" path="res://Resources/Sprites/Buildings/Upgrade/zielone4.png" id="4_s1x80"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ct3v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_lx4oq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i3foi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_lqws7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_s1x80")
+}],
+"loop": true,
+"name": &"UPGRADE_ANIMATION",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_m0dt1"]
+size = Vector2(1332.69, 9441.23)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_satf6"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byfq2"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5ihy"]
+size = Vector2(1239.67, 3078.66)
+
+[node name="UpgradeBuilding" type="AnimatedSprite2D"]
+scale = Vector2(0.02, 0.02)
+sprite_frames = SubResource("SpriteFrames_0ct3v")
+animation = &"UPGRADE_ANIMATION"
+frame_progress = 0.177367
+script = ExtResource("4_3fab4")
+building_index = 2
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(400, 2100)
+scale = Vector2(1.93374, 0.325685)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-180.996, -7369.08)
+scale = Vector2(1.0477, 1.496)
+shape = SubResource("RectangleShape2D_m0dt1")
+disabled = true
+debug_color = Color(0, 0, 0, 0.42)
+
+[node name="hpBar" type="ProgressBar" parent="."]
+offset_left = -1100.0
+offset_top = -2550.0
+offset_right = 1300.0
+offset_bottom = -2370.0
+theme_override_styles/background = SubResource("StyleBoxFlat_satf6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_byfq2")
+value = 100.0
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(50, -300)
+scale = Vector2(2.16882, 1.49619)
+shape = SubResource("RectangleShape2D_n5ihy")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, -50)
+
+[connection signal="input_event" from="Area2D" to="." method="_on_upgrade_input_event" binds= [1]]

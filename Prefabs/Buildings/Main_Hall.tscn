@@ -1,0 +1,69 @@
+[gd_scene load_steps=9 format=3 uid="uid://c5ilb4gk0lqb8"]
+
+[ext_resource type="Texture2D" uid="uid://5dup4wodsd4d" path="res://Resources/Sprites/Buildings/Hall/building.png" id="1_7cgic"]
+[ext_resource type="Texture2D" uid="uid://db8lqvcla5c3v" path="res://Resources/Sprites/Buildings/Hall/dmage 2-mutanci.png" id="2_uvan8"]
+[ext_resource type="Texture2D" uid="uid://b5qt5t503nt6n" path="res://Resources/Sprites/Buildings/Hall/dmage 3-mutanci.png" id="3_s3fg4"]
+[ext_resource type="Script" path="res://scripts/main_player_building.gd" id="5_5i10w"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ct3v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7cgic")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_uvan8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_s3fg4")
+}],
+"loop": true,
+"name": &"HALL",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5ihy"]
+size = Vector2(668.567, 2005.09)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_satf6"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byfq2"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[node name="MainPlayerBuilding" type="AnimatedSprite2D"]
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_0ct3v")
+animation = &"HALL"
+script = ExtResource("5_5i10w")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(24.9999, -50)
+scale = Vector2(2.16882, 1.49619)
+shape = SubResource("RectangleShape2D_n5ihy")
+disabled = true
+
+[node name="hpBar" type="ProgressBar" parent="."]
+offset_left = -650.0
+offset_top = -1700.0
+offset_right = 750.0
+offset_bottom = -1620.0
+theme_override_styles/background = SubResource("StyleBoxFlat_satf6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_byfq2")
+value = 100.0
+show_percentage = false
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(24.9999, -50)
+scale = Vector2(2.16882, 1.49619)
+shape = SubResource("RectangleShape2D_n5ihy")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(0, 2750)
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_2d_input_event"]

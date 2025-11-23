@@ -1,0 +1,94 @@
+[gd_scene load_steps=13 format=3 uid="uid://cxcijrrkn7qd7"]
+
+[ext_resource type="Script" path="res://Prefabs/Enemies/Enemy/Enemy.gd" id="1_7ic3q"]
+[ext_resource type="Texture2D" uid="uid://ddqy5a6agoop3" path="res://Resources/Sprites/Enemies/woz.png" id="2_18wvq"]
+[ext_resource type="Script" path="res://Prefabs/Enemies/Enemy/detect_enemy.gd" id="3_8n6oa"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_una8m"]
+atlas = ExtResource("2_18wvq")
+region = Rect2(0, 0, 466, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wjl4u"]
+atlas = ExtResource("2_18wvq")
+region = Rect2(466, 0, 466, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clt44"]
+atlas = ExtResource("2_18wvq")
+region = Rect2(932, 0, 466, 900)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_u5sne"]
+atlas = ExtResource("2_18wvq")
+region = Rect2(0, 0, 466, 900)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_536cc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_una8m")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wjl4u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clt44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_u5sne")
+}],
+"loop": true,
+"name": &"RUNNING",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frdhs"]
+size = Vector2(422, 326)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_14stt"]
+radius = 279.179
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spbdy"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no315"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="Enemy" type="CharacterBody2D"]
+scale = Vector2(0.1, 0.1)
+collision_mask = 2
+script = ExtResource("1_7ic3q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_as_relative = false
+scale = Vector2(0.99297, 0.990099)
+sprite_frames = SubResource("SpriteFrames_536cc")
+animation = &"IDLE"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 43)
+shape = SubResource("RectangleShape2D_frdhs")
+
+[node name="DetectEnemy" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("3_8n6oa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectEnemy"]
+shape = SubResource("CircleShape2D_14stt")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+offset_left = -130.0
+offset_top = -160.0
+offset_right = -1.0
+offset_bottom = -155.0
+scale = Vector2(2, 5)
+theme_override_styles/background = SubResource("StyleBoxFlat_spbdy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_no315")
+value = 100.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true

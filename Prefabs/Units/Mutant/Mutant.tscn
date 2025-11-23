@@ -1,0 +1,108 @@
+[gd_scene load_steps=14 format=3 uid="uid://dnpf5irj0yxvr"]
+
+[ext_resource type="Script" path="res://Prefabs/Units/Mutant/mutant.gd" id="1_tvncj"]
+[ext_resource type="Texture2D" uid="uid://ndl1rrfxci1x" path="res://Resources/Sprites/Units/background_removed_image.png" id="2_wxj0s"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6e3il"]
+radius = 19.6023
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2uhl5"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(40, 83, 130, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vxfot"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(170, 83, 130, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45l12"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(31, 83, 130, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s81i2"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(161, 83, 130, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fykvr"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(291, 83, 130, 197)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plui1"]
+atlas = ExtResource("2_wxj0s")
+region = Rect2(421, 83, 130, 197)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6eft6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2uhl5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vxfot")
+}],
+"loop": true,
+"name": &"mutant_idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45l12")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s81i2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fykvr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plui1")
+}],
+"loop": true,
+"name": &"mutant_run",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_poo1o"]
+radius = 20.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x71vh"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yfxa8"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[node name="Mutant" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_tvncj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(21.5, 21)
+shape = SubResource("CircleShape2D_6e3il")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(22, 20)
+scale = Vector2(0.17, 0.191)
+sprite_frames = SubResource("SpriteFrames_6eft6")
+animation = &"mutant_run"
+frame_progress = 0.984265
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(22, 21)
+shape = SubResource("CircleShape2D_poo1o")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -6.0
+offset_right = 90.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.498104, 0.241161)
+size_flags_horizontal = 0
+theme_override_styles/background = SubResource("StyleBoxFlat_x71vh")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yfxa8")
+value = 100.0
+show_percentage = false

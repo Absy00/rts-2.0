@@ -1,0 +1,65 @@
+[gd_scene load_steps=8 format=3 uid="uid://c7hyeuuevd5s5"]
+
+[ext_resource type="Texture2D" uid="uid://beyiifecfaega" path="res://Resources/Sprites/Enemies_Buildings/wozy4.png" id="1_dg2hn"]
+[ext_resource type="Script" path="res://Prefabs/Enemy_Buildings/Enemy_Barracks/enemy_barracks.gd" id="2_45bx6"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4bflr"]
+radius = 74.9511
+height = 175.303
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bowq5"]
+bg_color = Color(0.169245, 0.169245, 0.169245, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_crsnk"]
+bg_color = Color(0.868726, 0.468163, 0.044953, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wt20k"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0ul3m"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="EnemyBarracks" type="Sprite2D"]
+self_modulate = Color(1, 0.42, 0.42, 1)
+z_as_relative = false
+position = Vector2(156, 159)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("1_dg2hn")
+script = ExtResource("2_45bx6")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+scale = Vector2(8.66129, 6.37721)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(1.25, 1)
+shape = SubResource("CapsuleShape2D_4bflr")
+
+[node name="SpawnEnemyTimer" type="Timer" parent="."]
+
+[node name="EnemySpawner" type="Node2D" parent="."]
+position = Vector2(1330, 20)
+
+[node name="recruitBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+offset_left = -524.0
+offset_top = 454.0
+offset_right = 532.0
+offset_bottom = 522.0
+theme_override_styles/background = SubResource("StyleBoxFlat_bowq5")
+theme_override_styles/fill = SubResource("StyleBoxFlat_crsnk")
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+offset_left = -626.667
+offset_top = -580.0
+offset_right = 673.333
+offset_bottom = -499.0
+theme_override_styles/background = SubResource("StyleBoxFlat_wt20k")
+theme_override_styles/fill = SubResource("StyleBoxFlat_0ul3m")
+value = 100.0
+show_percentage = false

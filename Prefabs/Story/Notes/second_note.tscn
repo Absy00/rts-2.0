@@ -1,0 +1,83 @@
+[gd_scene load_steps=8 format=3 uid="uid://dkjm24nl78sw7"]
+
+[ext_resource type="Script" path="res://Prefabs/Story/Notes/second_note.gd" id="1_xcodb"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="2_fsef0"]
+[ext_resource type="Texture2D" uid="uid://bchaqivaigqw0" path="res://Resources/Sprites/UI/ui_assets/ui szkic.png" id="3_d7y5n"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="4_yl68d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("4_yl68d")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("4_yl68d")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("4_yl68d")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xcodb")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_fsef0")
+
+[node name="TextureRect2" type="TextureRect" parent="TextureRect"]
+layout_mode = 0
+offset_left = 1440.82
+offset_top = -1209.76
+offset_right = 4948.82
+offset_bottom = 1270.24
+scale = Vector2(0.7, 1.5)
+texture = ExtResource("3_d7y5n")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect/TextureRect2"]
+layout_mode = 0
+offset_left = 813.411
+offset_top = 1079.67
+offset_right = 1623.41
+offset_bottom = 1642.67
+scale = Vector2(1.8, 0.97)
+theme_override_font_sizes/normal_font_size = 25
+text = "\"Mutacja to było moje błogosławieństwo. Bogini nauki i postępu zdradziła nas wszystkich. Chciała darów, czci i zaangażowania, ale za co? Za marne ochłapy mocy, którą teraz posiadam. Mutacja to prawdziwa bogini. Dała mi wszystko, czego chciałem: siłę, sprawność, a co najważniejsze – okazję, żeby zyskać władzę. Udało mi się zabić króla, porwać księcia. Jeszcze tylko zabić tę smarkulę Arvi. Ponoć jest gdzieś na tych stepach i szuka brata. Muszę ją znaleźć i zabić, zanim będą z nią problemy.\"
+— Biskup Birkart, 12 lutego 1433 r.
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1149.0
+offset_top = 674.0
+offset_right = 1197.0
+offset_bottom = 715.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Dalej
+
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

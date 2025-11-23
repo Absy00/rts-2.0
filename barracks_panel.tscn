@@ -1,0 +1,142 @@
+[gd_scene load_steps=7 format=3 uid="uid://rv7sewwfv782"]
+
+[ext_resource type="Texture2D" uid="uid://cqr8ax4y3h0ky" path="res://Resources/Sprites/Buildings/Barracks/kam damage  1 animacja.png" id="1_cqxd3"]
+[ext_resource type="Script" path="res://queue_container.gd" id="2_s2qjf"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_20k3a"]
+texture = ExtResource("1_cqxd3")
+region_rect = Rect2(-19.1362, 12.4442, 679.77, 1184.22)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6xky"]
+bg_color = Color(0.266602, 3.4594e-07, 0.0288804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hetm"]
+bg_color = Color(0.326719, 0, 0.0423101, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a02md"]
+bg_color = Color(0.356863, 0.596078, 0.682353, 0.631373)
+
+[node name="barracks_panel" type="HBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Icon" type="Panel" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="texture_panel" type="Panel" parent="Icon"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_styles/panel = SubResource("StyleBoxTexture_20k3a")
+
+[node name="body" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="title" type="Panel" parent="body"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+
+[node name="label" type="Label" parent="body/title"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Koszary"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="close_tab" type="Panel" parent="body/title"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -326.0
+offset_right = -288.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6xky")
+
+[node name="close_tab2" type="Button" parent="body/title/close_tab"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -36.0
+offset_top = 2.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_3hetm")
+text = "X"
+
+[node name="functions" type="Panel" parent="body"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="queue_container" type="HBoxContainer" parent="body/functions"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 41.0
+offset_right = 686.0
+offset_bottom = 83.0
+scale = Vector2(0.839999, 1)
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.1
+mouse_filter = 2
+script = ExtResource("2_s2qjf")
+
+[node name="Label" type="Label" parent="body/functions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 19.0
+offset_top = 16.0
+offset_right = -14.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Budynek służący do rekrutowania jednostek."
+
+[node name="units" type="HBoxContainer" parent="body/functions"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -62.0
+offset_right = -13.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Mutant" type="Button" parent="body/functions/units"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_a02md")
+text = "rekrutuj mutanta"
+
+[node name="Pathfinder" type="Button" parent="body/functions/units"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_a02md")
+text = "rekrutuj zwiadowce"
+
+[node name="Tank" type="Button" parent="body/functions/units"]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_a02md")
+text = "rekrutuj zbrojnego"

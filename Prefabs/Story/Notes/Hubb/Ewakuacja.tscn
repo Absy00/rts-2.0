@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://cp4qu11juennd"]
+
+[ext_resource type="Script" path="res://Prefabs/Story/Notes/hub_3.gd" id="1_4flyt"]
+[ext_resource type="Texture2D" uid="uid://byn3pg7kyr4bu" path="res://Resources/Sprites/Plot/536405211_1071909401362500_5841047102926166149_n.jpg" id="2_kiwjq"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_dw23b"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("3_dw23b")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("3_dw23b")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("3_dw23b")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4flyt")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_kiwjq")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1583.0
+offset_top = 903.0
+offset_right = 1631.0
+offset_bottom = 949.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Dalej
+
+"
+
+[node name="RichTextLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 53.0
+offset_right = 1177.0
+offset_bottom = 616.0
+scale = Vector2(0.782284, 1.81988)
+text = "Birkart: Jak przebiega Wielka Ewakuacja?
+Kwatermistrz Sul: Nasi szpiedzy donoszą, że ludzie uciekają jak szczury. W ciągu miesiąca nie będzie już żadnego zdrowego człowieka na kontynencie.
+Birkart: Dobrze, bardzo dobrze. A jak sytuacja z Arvi wpłynęła na Wielką Ewakuację?
+Kwatermistrz Sul: Nie zmieniła nic, co byłoby dla nas problemem.
+Birkart: Na wszelki wypadek zwiększ liczbę szpiegów. Muszę mieć pełny wgląd w sytuację.
+Kwatermistrz Sul: Wedle życzenia, mistrzu."
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,115 @@
+[gd_scene load_steps=13 format=3 uid="uid://ddoanl2125f3b"]
+
+[ext_resource type="Script" path="res://Prefabs/Menus/menu.gd" id="1_5spjb"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="2_2rasa"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="2_l13vm"]
+
+[sub_resource type="Theme" id="Theme_evvm1"]
+
+[sub_resource type="Theme" id="Theme_y6ij4"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tvtq2"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yqtmy"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w0gch"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hoi17"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2fgj7"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s5mmj"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vcyeq"]
+texture = ExtResource("2_l13vm")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[node name="Menu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_evvm1")
+script = ExtResource("1_5spjb")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
+offset_left = 953.0
+offset_top = 198.0
+offset_right = 1094.0
+offset_bottom = 389.0
+scale = Vector2(3, 3)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_y6ij4")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tvtq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yqtmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w0gch")
+theme_override_styles/normal = SubResource("StyleBoxTexture_hoi17")
+text = "Zagraj"
+
+[node name="Story" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tvtq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yqtmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w0gch")
+theme_override_styles/normal = SubResource("StyleBoxTexture_2fgj7")
+text = "Opis Świata
+"
+
+[node name="Twórcy" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tvtq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yqtmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w0gch")
+theme_override_styles/normal = SubResource("StyleBoxTexture_s5mmj")
+text = "Twórcy"
+
+[node name="Exit" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_tvtq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yqtmy")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w0gch")
+theme_override_styles/normal = SubResource("StyleBoxTexture_vcyeq")
+text = "Wyjdź z gry"
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = 2356.0
+offset_bottom = 1830.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_2rasa")
+
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Story" to="." method="_on_story_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Twórcy" to="." method="_on_twórcy_pressed"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/Exit" to="." method="_on_exit_pressed"]

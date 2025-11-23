@@ -1,0 +1,16 @@
+[gd_scene load_steps=2 format=3 uid="uid://dt8wxnl0y61d2"]
+
+[ext_resource type="Script" path="res://occupation_timer.gd" id="1_i12fb"]
+
+[node name="OccupationPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_i12fb")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+offset_left = -5.0
+offset_top = 312.0
+offset_right = -4.0
+offset_bottom = 335.0
+scale = Vector2(153.743, 1.76087)

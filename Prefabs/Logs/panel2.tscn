@@ -1,0 +1,33 @@
+[gd_scene load_steps=4 format=3 uid="uid://bsrvvp4xn5bor"]
+
+[ext_resource type="Script" path="res://Prefabs/Logs/panel.gd" id="1_hya1e"]
+[ext_resource type="Texture2D" uid="uid://daspe7kyr2bvi" path="res://Prefabs/Logs/ikony (1).png" id="2_hsv7j"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u3lj5"]
+texture = ExtResource("2_hsv7j")
+region_rect = Rect2(1496.05, 644.42, 396.844, 368.43)
+
+[node name="Panel" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+script = ExtResource("1_hya1e")
+timer = 3.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="Panel" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.65
+theme_override_styles/panel = SubResource("StyleBoxTexture_u3lj5")
+
+[node name="Label" type="Label" parent="HBoxContainer"]
+layout_mode = 2
+text = "Tak beda wygladały powiadomienia"
+horizontal_alignment = 1
+vertical_alignment = 3

@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://br2q43jtce4pa"]
+
+[ext_resource type="Texture2D" uid="uid://cuu3k5xdtvqv7" path="res://Resources/Sprites/Enemies_Buildings/Enemy_Tower/wieza1.png" id="1_qcah6"]
+[ext_resource type="Script" path="res://Prefabs/Enemy_Buildings/EnemyTower/enemy_tower.gd" id="2_c1iaa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uebj6"]
+size = Vector2(128, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sovuc"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqm85"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="EnemyTower" type="Sprite2D"]
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("1_qcah6")
+script = ExtResource("2_c1iaa")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+shape = SubResource("RectangleShape2D_uebj6")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1600.0
+offset_top = -3200.0
+offset_right = -1600.0
+offset_bottom = -3200.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.970976, 0.0622363)
+theme_override_styles/background = SubResource("StyleBoxFlat_sovuc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_yqm85")
+value = 100.0
+show_percentage = false

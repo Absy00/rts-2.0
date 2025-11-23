@@ -1,0 +1,65 @@
+[gd_scene load_steps=5 format=3 uid="uid://c3gtrswjl4fau"]
+
+[ext_resource type="Script" path="res://Prefabs/Story/boss_death.gd" id="1_kd32p"]
+[ext_resource type="Texture2D" uid="uid://bchaqivaigqw0" path="res://Resources/Sprites/UI/ui_assets/ui szkic.png" id="1_y8mr8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6xky"]
+bg_color = Color(0.266602, 3.4594e-07, 0.0288804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hetm"]
+bg_color = Color(0.326719, 0, 0.0423101, 1)
+
+[node name="Panel" type="Panel"]
+offset_left = -272.0
+offset_top = -120.0
+offset_right = -232.0
+offset_bottom = -80.0
+script = ExtResource("1_kd32p")
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -47.0001
+offset_top = -1306.0
+offset_right = 3461.0
+offset_bottom = 1174.0
+scale = Vector2(0.7, 1.5)
+texture = ExtResource("1_y8mr8")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="TextureRect2"]
+layout_mode = 0
+offset_left = 813.411
+offset_top = 1079.67
+offset_right = 1623.41
+offset_bottom = 1642.67
+scale = Vector2(1.8, 0.97)
+theme_override_font_sizes/normal_font_size = 25
+text = "\"Śmierć byłaby dla mnie zbawieniem, ale mi ją odebrano. Walcząc z mutacją, straciłam honor, rodzinę i kraj, ale się nie poddałam. Ruszyłam za moim bratem na południowe stepy i to był mój koniec. Dawny przyjaciel mojego ojca, Birkart, zdradził mnie. Porwał mojego brata i wyprowadził mnie w pole. Skurwiel, zamiast mnie zabić, zaraził mnie mutacją – i to będzie jego błąd. Nie stanę się potworem! Zabiję się przed końcem mutacji, ale zanim to zrobię, wykorzystam moje ostatnie dni, żeby go dorwać. Będzie mnie błagał o litość. Bogini, daj mi siłę.\"
+— Księżna Arvi, 13 lutego 1433 r.
+"
+
+[node name="close_tab" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 409.0
+offset_top = 229.0
+offset_right = 447.0
+offset_bottom = 255.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6xky")
+
+[node name="close_tab2" type="Button" parent="close_tab"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -38.0
+offset_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_3hetm")
+text = "X"
+
+[connection signal="pressed" from="close_tab/close_tab2" to="." method="_on_close_tab_2_pressed"]

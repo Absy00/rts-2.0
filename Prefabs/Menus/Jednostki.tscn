@@ -1,0 +1,151 @@
+[gd_scene load_steps=13 format=3 uid="uid://nvw4wijwhrih"]
+
+[ext_resource type="Script" path="res://Prefabs/Menus/story.gd" id="1_6p54c"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="2_ku02q"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_rorkp"]
+[ext_resource type="Texture2D" uid="uid://ndl1rrfxci1x" path="res://Resources/Sprites/Units/background_removed_image.png" id="5_jj3wp"]
+[ext_resource type="Texture2D" uid="uid://jbbonqrb7dbx" path="res://Resources/Sprites/Icons/path.png" id="6_j7biu"]
+[ext_resource type="Texture2D" uid="uid://6yo7ngtofjof" path="res://Resources/Sprites/Icons/Bob.png" id="7_ohkcb"]
+[ext_resource type="Texture2D" uid="uid://153jlyv6aojs" path="res://Resources/Sprites/Icons/tank-icon.png" id="8_mjd0h"]
+[ext_resource type="Texture2D" uid="uid://dpqpltf2x6lbj" path="res://Resources/Sprites/Buildings/Barracks/konik.png" id="9_8bor7"]
+[ext_resource type="Texture2D" uid="uid://ddqy5a6agoop3" path="res://Resources/Sprites/Enemies/woz.png" id="9_fvt3u"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("3_rorkp")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("3_rorkp")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("3_rorkp")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_6p54c")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_ku02q")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 761.0
+offset_top = 32.0
+offset_right = 1571.0
+offset_bottom = 595.0
+scale = Vector2(1.07348, 0.993077)
+text = "Czyściciele mutacji:
+Wybrany oddział wojskowy przez Arvi walczący z zarazą w stolicy. Pod dowództwem księżnej Arvi działali poza prawem, jeśli wymagała tego sytuacja. Skład oddziału tworzyli najlepsi wojownicy i technicy. Po śmierci króla pozostali lojalni wobec Arvi, wspierając ją w trakcie Wielkiej Ewakuacji.
+
+Mutanci:
+Ogólne określenie ludzi dotkniętych plagą. Objawy mutacji mogą pojawić się nagle lub rozwijać powoli – od drobnych zmian w zachowaniu i wyglądzie, po gwałtowne, groteskowe przemiany.
+Zakażenie może nastąpić w różny sposób: przez bezpośredni atak, kontakt z zainfekowaną tkanką, a czasem w sposób nieznany. Ta zmienność uniemożliwia stworzenie skutecznej ochrony. Jedyną szansą jest unikanie kontaktu z mutantami.
+Zarażoną kończynę można uratować jedynie przez natychmiastową amputację – w przeciwnym razie przemiana jest nieunikniona. Zainfekowany traci świadomość, a jego jedynym celem staje się rozprzestrzenianie mutacji. Mutanci atakują także siebie nawzajem, eliminując słabszych osobników.
+„Mało jeszcze wiemy o samej mutacji, nie znamy jej przyczyny, ale wiemy, jak zmienia ludzi. Dodatkowe kończyny, nienaturalny kolor skóry, zmiany psychiczne – to tylko niektóre z poznanych efektów.”
+ — Zapiski nieznanego badacza
+
+Mutant zwiadowca:
+Specyficzny rodzaj mutanta, wyróżniający się niezwykle rozwiniętymi mięśniami nóg, dzięki którym potrafi dogonić nawet najszybsze ofiary. Zwykle pojawiają się na czele hord, a zaalarmowanie jednego z nich ściąga uwagę wszystkich mutantów w okolicy.
+„Szybkie skurwysyny, ale słabe – wystarczy szturchnąć i pada. Tylko pamiętaj, w głowę szturchaj.” – Starszy Szeregowy Rutr 
+
+Mutant Budowniczy:
+Niektóre mutanty zachowały więcej cech ludzkich niż inne – Budowniczy to właśnie taki przypadek. Specjalizują się w wznoszeniu struktur i zbieraniu zasobów dla armii mutantów; same w sobie nie stanowią zagrożenia, lecz zazwyczaj są silnie chronione przez inne jednostki. Ich rola logistyczna czyni je niezwykle ważnymi dla funkcjonowania hord.
+„Te są jakieś dziwne… nie atakują, tylko budują. Niby niegroźne, a i tak mam przed nimi stracha.” – Starszy Szeregowy Rutr
+
+Mutant zbrojny:
+
+Rzadki i wyjątkowo groźny rodzaj mutanta, wyróżniający się ogromnym ciałem oraz niezwykłą odpornością fizyczną. Choć spotyka się ich niewiele, ich pojawienie się potrafi całkowicie odmienić przebieg bitwy – dzięki swojej wytrzymałości pełnią rolę ciężkiej jednostki szturmowej wśród mutantów.
+„Widzisz tego wielkiego? Jeśli nas zauważy, będzie już za późno. Weź nóż i poderżnij sobie gardło będzie szybciej i mniej boleśnie.” – Sierżant Urla
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1149.0
+offset_top = 823.0
+offset_right = 1197.0
+offset_bottom = 864.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Wróć
+"
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1640.0
+offset_top = 11.0
+offset_right = 4121.0
+offset_bottom = 3307.0
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("9_fvt3u")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1640.0
+offset_top = 153.0
+offset_right = 4120.0
+offset_bottom = 3661.0
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("5_jj3wp")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1643.0
+offset_top = 231.0
+offset_right = 5151.0
+offset_bottom = 5192.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("6_j7biu")
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1644.0
+offset_top = 340.0
+offset_right = 5152.0
+offset_bottom = 5301.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("7_ohkcb")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1642.0
+offset_top = 452.0
+offset_right = 5150.0
+offset_bottom = 5413.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("8_mjd0h")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1625.0
+offset_top = 98.0
+offset_right = 6586.0
+offset_bottom = 3606.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("9_8bor7")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

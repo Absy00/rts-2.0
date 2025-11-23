@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3 uid="uid://copsat3fxeb7h"]
+
+[ext_resource type="Texture2D" uid="uid://dhqfjbrfkhfg" path="res://Resources/Sprites/Buildings/Capture/skała.png" id="1_gmqwg"]
+[ext_resource type="Script" path="res://Prefabs/Buildings/Place/ocupation_zone.gd" id="2_0mmch"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m18bx"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v68vk"]
+radius = 14.2015
+
+[node name="Place" type="Sprite2D"]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_gmqwg")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-200, -20.0001)
+scale = Vector2(-123.684, 131.032)
+shape = SubResource("CircleShape2D_m18bx")
+
+[node name="OcupationZone" type="Area2D" parent="."]
+script = ExtResource("2_0mmch")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OcupationZone"]
+position = Vector2(-160, -80)
+scale = Vector2(224.2, 225.8)
+shape = SubResource("CircleShape2D_v68vk")
+disabled = true

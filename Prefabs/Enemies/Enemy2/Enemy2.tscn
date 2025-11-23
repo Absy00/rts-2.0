@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://bt3w5jjm4fym4"]
+
+[ext_resource type="Script" path="res://Prefabs/Enemies/Enemy2/enemy2.gd" id="1_0my8b"]
+[ext_resource type="Texture2D" uid="uid://dpqpltf2x6lbj" path="res://Resources/Sprites/Buildings/Barracks/konik.png" id="2_gprlj"]
+[ext_resource type="Script" path="res://Prefabs/Enemies/Enemy/detect_enemy.gd" id="3_miqh2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_81dud"]
+atlas = ExtResource("2_gprlj")
+region = Rect2(0, 0, 4961, 1754)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj0fs"]
+atlas = ExtResource("2_gprlj")
+region = Rect2(0, 1754, 4961, 1754)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_536cc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_81dud")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj0fs")
+}],
+"loop": true,
+"name": &"IDLE",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frdhs"]
+size = Vector2(422, 326)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_14stt"]
+radius = 279.179
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_spbdy"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_no315"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="Enemy" type="CharacterBody2D"]
+scale = Vector2(0.1, 0.1)
+collision_mask = 2
+script = ExtResource("1_0my8b")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+z_as_relative = false
+rotation = 6.28319
+scale = Vector2(0.3, 0.291)
+sprite_frames = SubResource("SpriteFrames_536cc")
+animation = &"IDLE"
+frame = 1
+frame_progress = 0.513369
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 43)
+shape = SubResource("RectangleShape2D_frdhs")
+
+[node name="DetectEnemy" type="Area2D" parent="."]
+collision_mask = 2
+script = ExtResource("3_miqh2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectEnemy"]
+shape = SubResource("CircleShape2D_14stt")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+offset_left = -120.0
+offset_top = -310.0
+offset_right = 9.0
+offset_bottom = -305.0
+scale = Vector2(2, 5)
+theme_override_styles/background = SubResource("StyleBoxFlat_spbdy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_no315")
+value = 100.0
+show_percentage = false
+metadata/_edit_use_anchors_ = true

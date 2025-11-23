@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://bcfu4ha74hn21"]
+
+[ext_resource type="Texture2D" uid="uid://c4xx66elxp6gm" path="res://Resources/Sprites/Buildings/Mine/nie pamietam co to.png" id="1_h5usv"]
+[ext_resource type="Script" path="res://Prefabs/Buildings/Mine/mining_area.gd" id="2_i7axk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1gjf8"]
+size = Vector2(277.108, 256.329)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6suk7"]
+radius = 102.391
+
+[node name="GoldMine" type="Sprite2D"]
+position = Vector2(863, 183)
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_h5usv")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-160, -170)
+scale = Vector2(6.64001, 6.32)
+shape = SubResource("RectangleShape2D_1gjf8")
+
+[node name="MiningArea" type="Area2D" parent="."]
+script = ExtResource("2_i7axk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MiningArea"]
+position = Vector2(-140, -120)
+scale = Vector2(17.92, 16.92)
+shape = SubResource("CircleShape2D_6suk7")

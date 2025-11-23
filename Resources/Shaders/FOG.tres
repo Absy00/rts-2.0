@@ -1,0 +1,6 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3 uid="uid://bslesyokr4as3"]
+
+[ext_resource type="Shader" path="res://Resources/Shaders/FOG.gdshader" id="1_e5fec"]
+
+[resource]
+shader = ExtResource("1_e5fec")

@@ -1,0 +1,373 @@
+[gd_scene load_steps=9 format=3 uid="uid://1g88i7w22cmc"]
+
+[ext_resource type="Script" path="res://scripts/ui.gd" id="1_ro7wj"]
+[ext_resource type="Texture2D" uid="uid://bchaqivaigqw0" path="res://UI/ui_assets/ui szkic.png" id="2_46d3x"]
+[ext_resource type="Texture2D" uid="uid://dacuqsejoyrty" path="res://icon.svg" id="3_drenh"]
+[ext_resource type="PackedScene" uid="uid://dl68548irkkcb" path="res://minimap.tscn" id="4_5urbd"]
+[ext_resource type="PackedScene" uid="uid://bxrprg3tv8ag0" path="res://timer.tscn" id="5_ti6uk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s6xky"]
+bg_color = Color(0.266602, 3.4594e-07, 0.0288804, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hetm"]
+bg_color = Color(0.326719, 0, 0.0423101, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfvs1"]
+texture = ExtResource("3_drenh")
+
+[node name="UI" type="CanvasLayer"]
+script = ExtResource("1_ro7wj")
+
+[node name="Panel" type="Panel" parent="."]
+visible = false
+offset_left = -272.0
+offset_top = -120.0
+offset_right = -232.0
+offset_bottom = -80.0
+
+[node name="TextureRect2" type="TextureRect" parent="Panel"]
+layout_mode = 0
+offset_left = -47.0001
+offset_top = -1306.0
+offset_right = 3461.0
+offset_bottom = 1174.0
+scale = Vector2(0.7, 1.5)
+texture = ExtResource("2_46d3x")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Panel/TextureRect2"]
+layout_mode = 0
+offset_left = 813.411
+offset_top = 1079.67
+offset_right = 1623.41
+offset_bottom = 1642.67
+scale = Vector2(1.8, 0.97)
+theme_override_font_sizes/normal_font_size = 25
+text = "\"Śmierć byłaby dla mnie zbawieniem, ale mi ją odebrano. Walcząc z mutacją, straciłam honor, rodzinę i kraj, ale się nie poddałam. Ruszyłam za moim bratem na południowe stepy i to był mój koniec. Dawny przyjaciel mojego ojca, Birkart, zdradził mnie. Porwał mojego brata i wyprowadził mnie w pole. Skurwiel, zamiast mnie zabić, zaraził mnie mutacją – i to będzie jego błąd. Nie stanę się potworem! Zabiję się przed końcem mutacji, ale zanim to zrobię, wykorzystam moje ostatnie dni, żeby go dorwać. Będzie mnie błagał o litość. Bogini, daj mi siłę.\"
+— Księżna Arvi, 13 lutego 1433 r.
+"
+
+[node name="close_tab" type="Panel" parent="Panel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = 409.0
+offset_top = 229.0
+offset_right = 447.0
+offset_bottom = 255.0
+grow_horizontal = 0
+scale = Vector2(2, 2)
+theme_override_styles/panel = SubResource("StyleBoxFlat_s6xky")
+
+[node name="close_tab2" type="Button" parent="Panel/close_tab"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -38.0
+offset_right = 1.0
+offset_bottom = 26.0
+grow_horizontal = 0
+theme_override_styles/normal = SubResource("StyleBoxFlat_3hetm")
+text = "X"
+
+[node name="ResourcesLabel" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New_UI" type="VBoxContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="top_screen" type="HBoxContainer" parent="New_UI"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="New_UI/top_screen"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Notifications" type="VBoxContainer" parent="New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Control2" type="Control" parent="New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="bottom_screen" type="Control" parent="New_UI"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.35
+mouse_filter = 2
+
+[node name="builder_panel" type="HBoxContainer" parent="New_UI/bottom_screen"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Icon" type="Panel" parent="New_UI/bottom_screen/builder_panel"]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="New_UI/bottom_screen/builder_panel/Icon"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="New_UI/bottom_screen/builder_panel"]
+layout_mode = 2
+
+[node name="MutationContainer" type="GridContainer" parent="."]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -282.0
+offset_top = -320.0
+offset_right = -6.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+columns = 2
+
+[node name="MuscleGrowth_Button" type="Button" parent="MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_drenh")
+
+[node name="Label2" type="Label" parent="MutationContainer/MuscleGrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MutationContainer/MuscleGrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rush_Button" type="Button" parent="MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_drenh")
+
+[node name="Label" type="Label" parent="MutationContainer/Rush_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="MutationContainer/Rush_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overgrowth_Button" type="Button" parent="MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_drenh")
+
+[node name="Label2" type="Label" parent="MutationContainer/Overgrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.972483, 1.01286)
+
+[node name="Label" type="Label" parent="MutationContainer/Overgrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Anesthesia_Button" type="Button" parent="MutationContainer"]
+layout_mode = 2
+icon = ExtResource("3_drenh")
+
+[node name="Label2" type="Label" parent="MutationContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="MutationContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BuilderContainer" type="GridContainer" parent="."]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -282.0
+offset_top = -320.0
+offset_right = -6.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+columns = 2
+
+[node name="Barracks_Button" type="Button" parent="BuilderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_drenh")
+
+[node name="Label2" type="Label" parent="BuilderContainer/Barracks_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="BuilderContainer/Barracks_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Uprade_Button" type="Button" parent="BuilderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+icon = ExtResource("3_drenh")
+
+[node name="Label" type="Label" parent="BuilderContainer/Uprade_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="BuilderContainer/Uprade_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overgrowth_Button" type="Panel" parent="BuilderContainer"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/panel = SubResource("StyleBoxTexture_nfvs1")
+
+[node name="Label2" type="Label" parent="BuilderContainer/Overgrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.972483, 1.01286)
+
+[node name="Label" type="Label" parent="BuilderContainer/Overgrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Anesthesia_Button" type="Panel" parent="BuilderContainer"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nfvs1")
+
+[node name="Label2" type="Label" parent="BuilderContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="BuilderContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="minimap" parent="." instance=ExtResource("4_5urbd")]
+offset_left = -1779.0
+offset_top = 281.0
+offset_right = -1779.0
+offset_bottom = 281.0
+mouse_filter = 2
+
+[node name="Timer" parent="." instance=ExtResource("5_ti6uk")]
+offset_left = 7.0
+offset_top = -16.0
+offset_right = 7.0
+offset_bottom = -16.0
+scale = Vector2(0.1, 0.1)
+
+[node name="Panel2" type="Panel" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel2"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Igor_Drobin" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -2258.0
+offset_top = 7893.0
+offset_right = -1634.0
+offset_bottom = 8355.0
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="."]
+offset_left = 1059.0
+offset_top = -284.0
+offset_right = 1123.0
+offset_bottom = -68.0

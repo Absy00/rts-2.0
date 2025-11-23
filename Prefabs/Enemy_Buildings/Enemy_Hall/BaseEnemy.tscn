@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bs3ls6822w8ce"]
+
+[ext_resource type="Texture2D" uid="uid://c036lu6p4no23" path="res://Resources/Sprites/Enemies_Buildings/wozmain.png" id="1_5vvp5"]
+[ext_resource type="Script" path="res://Prefabs/Enemy_Buildings/Enemy_Hall/base_enemy.gd" id="2_a5dlj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c8q5x"]
+size = Vector2(130, 128)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uj81d"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncnd6"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="BaseEnemy" type="Sprite2D"]
+self_modulate = Color(1, 0.7245, 0.13, 1)
+z_as_relative = false
+position = Vector2(121, 523)
+scale = Vector2(0.15, 0.15)
+texture = ExtResource("1_5vvp5")
+script = ExtResource("2_a5dlj")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(-13.3333, 0)
+scale = Vector2(10.0421, 6.88433)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(2, -3)
+shape = SubResource("RectangleShape2D_c8q5x")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+z_as_relative = false
+offset_left = -626.667
+offset_top = -580.0
+offset_right = 673.333
+offset_bottom = -499.0
+theme_override_styles/background = SubResource("StyleBoxFlat_uj81d")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ncnd6")
+value = 100.0
+show_percentage = false

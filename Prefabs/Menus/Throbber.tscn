@@ -1,0 +1,3 @@
+[gd_scene format=3 uid="uid://c88b614pgapnn"]
+
+[node name="Throbber" type="Node2D"]

@@ -1,0 +1,669 @@
+[gd_scene load_steps=46 format=3 uid="uid://bq4vq6phmxfm7"]
+
+[ext_resource type="Material" uid="uid://bslesyokr4as3" path="res://Resources/Shaders/FOG.tres" id="1_2na4s"]
+[ext_resource type="Script" path="res://camera_2d.gd" id="1_fihun"]
+[ext_resource type="Script" path="res://world.gd" id="1_oyum7"]
+[ext_resource type="Texture2D" uid="uid://dp5udxrrv6t26" path="res://icon.svg" id="2_87a4u"]
+[ext_resource type="PackedScene" uid="uid://bcfu4ha74hn21" path="res://Prefabs/Buildings/Mine/gold_mine.tscn" id="2_344mm"]
+[ext_resource type="PackedScene" uid="uid://c5ilb4gk0lqb8" path="res://Prefabs/Buildings/Main_Hall.tscn" id="2_e2v00"]
+[ext_resource type="Script" path="res://scripts/formation_manager.gd" id="3_rtcgh"]
+[ext_resource type="Texture2D" uid="uid://vbcu3dm83fc1" path="res://Resources/Sprites/Icons/grunt seamless.png" id="4_e2bx6"]
+[ext_resource type="Script" path="res://scripts/Selection_Manager.gd" id="4_n1pyl"]
+[ext_resource type="Texture2D" uid="uid://cflp1hj8ajgg0" path="res://Resources/Sprites/Icons/jasna seamless.png" id="5_2rle2"]
+[ext_resource type="PackedScene" uid="uid://bs3ls6822w8ce" path="res://Prefabs/Enemy_Buildings/Enemy_Hall/BaseEnemy.tscn" id="5_46hu6"]
+[ext_resource type="Texture2D" uid="uid://cro5yphsoqrl" path="res://Resources/seamless_terrain.png" id="5_frucl"]
+[ext_resource type="Script" path="res://mutation_container.gd" id="6_7l6uc"]
+[ext_resource type="Script" path="res://boss_spawn.gd" id="6_m10tw"]
+[ext_resource type="Texture2D" uid="uid://ps8pxtismgig" path="res://Resources/Sprites/Icons/ikony (1) (1).png" id="7_og56u"]
+[ext_resource type="Texture2D" uid="uid://cqr8ax4y3h0ky" path="res://Resources/Sprites/Buildings/Barracks/kam damage  1 animacja.png" id="8_4ldrx"]
+[ext_resource type="PackedScene" uid="uid://copsat3fxeb7h" path="res://Prefabs/Buildings/Place/Place.tscn" id="8_rlw1j"]
+[ext_resource type="Texture2D" uid="uid://cs5jop5p3yn17" path="res://Resources/Sprites/Buildings/Upgrade/zielone1.png" id="9_n0ghq"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="12_ew8o6"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="13_4s06e"]
+[ext_resource type="Script" path="res://scripts/ui.gd" id="13_rk7rw"]
+[ext_resource type="PackedScene" uid="uid://c3gtrswjl4fau" path="res://Prefabs/Story/boss_death.tscn" id="15_lo8y0"]
+[ext_resource type="PackedScene" uid="uid://bmcgsjwgoiex" path="res://plot.tscn" id="16_hcgvh"]
+[ext_resource type="Texture2D" uid="uid://d2jgecx0xu0l6" path="res://Resources/Sprites/Buildings/Tower/oko1.png" id="18_t2otu"]
+[ext_resource type="Texture2D" uid="uid://sro0eeh0hf47" path="res://Resources/Sprites/Icons/Illustration34 (8).png" id="21_otvtj"]
+[ext_resource type="Texture2D" uid="uid://bkspvo6c3yih5" path="res://Resources/Sprites/Icons/Illustration34 (7).png" id="22_uajox"]
+[ext_resource type="Script" path="res://heat_bar.gd" id="23_q064u"]
+
+[sub_resource type="Theme" id="Theme_yq1ho"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d0uum"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ktok4"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5mwi0"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1t8pn"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gttms"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7c6qc"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4qk4h"]
+texture = ExtResource("12_ew8o6")
+region_rect = Rect2(1356.5, 1118.5, 774, 271.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqi21"]
+bg_color = Color(0.403922, 0.403922, 0.403922, 0.690196)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_batw8"]
+atlas = ExtResource("7_og56u")
+region = Rect2(93, 180, 387.378, 361)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_flqvw"]
+texture = SubResource("AtlasTexture_batw8")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jmtj8"]
+atlas = ExtResource("7_og56u")
+region = Rect2(539, 170, 430, 378)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yaivu"]
+texture = SubResource("AtlasTexture_jmtj8")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m5ktq"]
+atlas = ExtResource("7_og56u")
+region = Rect2(1485, 160, 410, 395)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4kqoi"]
+texture = SubResource("AtlasTexture_m5ktq")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ds8y"]
+atlas = ExtResource("7_og56u")
+region = Rect2(1019, 175, 422, 370)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ib4ge"]
+texture = SubResource("AtlasTexture_1ds8y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_nfvs1"]
+texture = ExtResource("2_87a4u")
+
+[node name="Main" type="Node"]
+metadata/_edit_horizontal_guides_ = [-272.0]
+
+[node name="Panel2" type="Panel" parent="."]
+z_index = 100
+material = ExtResource("1_2na4s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -224.0
+offset_right = 2064.0
+offset_bottom = 1344.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(2512, 1384)
+script = ExtResource("1_fihun")
+
+[node name="Node2D" type="Node2D" parent="."]
+position = Vector2(-240, -232)
+scale = Vector2(1.45, 1.45)
+
+[node name="Terrain" type="Sprite2D" parent="Node2D"]
+position = Vector2(400, 384)
+texture = ExtResource("5_2rle2")
+
+[node name="Terrain2" type="Sprite2D" parent="Node2D/Terrain"]
+position = Vector2(0, 760)
+texture = ExtResource("5_2rle2")
+
+[node name="Terrain" type="Sprite2D" parent="Node2D/Terrain/Terrain2"]
+position = Vector2(792, 0)
+rotation = 3.14159
+texture = ExtResource("4_e2bx6")
+
+[node name="Terrain2" type="Sprite2D" parent="Node2D/Terrain/Terrain2"]
+position = Vector2(1584, 0)
+texture = ExtResource("5_frucl")
+
+[node name="Terrain" type="Sprite2D" parent="Node2D/Terrain"]
+position = Vector2(792, 0)
+rotation = 3.14159
+texture = ExtResource("4_e2bx6")
+
+[node name="Terrain3" type="Sprite2D" parent="Node2D/Terrain"]
+position = Vector2(1580.69, 2.20686)
+texture = ExtResource("5_frucl")
+
+[node name="World" type="Node2D" parent="."]
+script = ExtResource("1_oyum7")
+
+[node name="GoldMine" parent="World" instance=ExtResource("2_344mm")]
+position = Vector2(2624, 1008)
+
+[node name="Buildings" type="Node2D" parent="World"]
+
+[node name="Units" type="Node2D" parent="World"]
+
+[node name="Enemies" type="Node2D" parent="World"]
+
+[node name="MainPlayerBuilding" parent="World" instance=ExtResource("2_e2v00")]
+position = Vector2(2520, 1392)
+scale = Vector2(0.0498166, 0.05)
+
+[node name="FormationManager" type="Node" parent="World"]
+script = ExtResource("3_rtcgh")
+
+[node name="Soldier" type="Node" parent="World/FormationManager"]
+
+[node name="selecting" type="Node2D" parent="World/FormationManager" node_paths=PackedStringArray("formation_manager")]
+script = ExtResource("4_n1pyl")
+formation_manager = NodePath("..")
+
+[node name="BaseEnemy" parent="World" instance=ExtResource("5_46hu6")]
+
+[node name="BossSpawn" type="Node2D" parent="World"]
+position = Vector2(107, 172)
+script = ExtResource("6_m10tw")
+spawn_interval = 300.0
+
+[node name="Place" parent="World" instance=ExtResource("8_rlw1j")]
+position = Vector2(1456, 800)
+
+[node name="Control" type="Control" parent="World"]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 360.0
+offset_top = 128.0
+offset_right = 400.0
+offset_bottom = 168.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="World/Control"]
+visible = false
+
+[node name="MarginContainer" type="MarginContainer" parent="World/Control/CanvasLayer"]
+offset_left = 768.0
+offset_top = 56.0
+offset_right = 917.0
+offset_bottom = 247.0
+scale = Vector2(3, 3)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="World/Control/CanvasLayer/MarginContainer"]
+layout_mode = 2
+
+[node name="Play" type="Button" parent="World/Control/CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = SubResource("Theme_yq1ho")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d0uum")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ktok4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5mwi0")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1t8pn")
+text = "Wznów grę"
+
+[node name="Story" type="Button" parent="World/Control/CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d0uum")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ktok4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5mwi0")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gttms")
+text = "Zapisz grę"
+
+[node name="Twórcy" type="Button" parent="World/Control/CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d0uum")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ktok4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5mwi0")
+theme_override_styles/normal = SubResource("StyleBoxTexture_7c6qc")
+text = "Wczytaj grę"
+
+[node name="Exit" type="Button" parent="World/Control/CanvasLayer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_d0uum")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ktok4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5mwi0")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4qk4h")
+text = "Wyjdź do menu"
+
+[node name="TextureRect" type="TextureRect" parent="World/Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = 2356.0
+offset_bottom = 1830.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("13_4s06e")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+z_index = 200
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 2
+
+[node name="New_UI" type="VBoxContainer" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="top_screen" type="HBoxContainer" parent="UI/New_UI"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.9
+mouse_filter = 2
+
+[node name="Control" type="Control" parent="UI/New_UI/top_screen"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Notifications" type="VBoxContainer" parent="UI/New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Notifications_Penalty" type="VBoxContainer" parent="UI/New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Text" type="Label" parent="UI/New_UI/top_screen/Notifications_Penalty"]
+layout_mode = 2
+
+[node name="Icon" type="TextureRect" parent="UI/New_UI/top_screen/Notifications_Penalty"]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+stretch_mode = 2
+
+[node name="Control2" type="Control" parent="UI/New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="Control3" type="Control" parent="UI/New_UI/top_screen"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="UI/New_UI/top_screen/Control3"]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 120.0
+offset_right = 189.0
+offset_bottom = 143.0
+
+[node name="MutationContainer" type="GridContainer" parent="UI"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -282.0
+offset_top = -320.0
+offset_right = -6.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+columns = 2
+script = ExtResource("6_7l6uc")
+
+[node name="MuscleGrowth_Button" type="Button" parent="UI/MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqi21")
+text = "99"
+alignment = 2
+
+[node name="Panel" type="Panel" parent="UI/MutationContainer/MuscleGrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = 11.0
+offset_right = -31.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_flqvw")
+
+[node name="Label2" type="Label" parent="UI/MutationContainer/MuscleGrowth_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/MutationContainer/MuscleGrowth_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Rush_Button" type="Button" parent="UI/MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqi21")
+text = "99"
+alignment = 2
+
+[node name="Panel" type="Panel" parent="UI/MutationContainer/Rush_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 12.0
+offset_right = -32.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_yaivu")
+
+[node name="Label" type="Label" parent="UI/MutationContainer/Rush_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="UI/MutationContainer/Rush_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Overgrowth_Button" type="Button" parent="UI/MutationContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqi21")
+text = "00"
+alignment = 2
+
+[node name="Panel" type="Panel" parent="UI/MutationContainer/Overgrowth_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = 18.0
+offset_right = -38.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4kqoi")
+
+[node name="Label2" type="Label" parent="UI/MutationContainer/Overgrowth_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.972483, 1.01286)
+
+[node name="Label" type="Label" parent="UI/MutationContainer/Overgrowth_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Anesthesia_Button" type="Button" parent="UI/MutationContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxFlat_bqi21")
+text = "00"
+alignment = 2
+
+[node name="Panel" type="Panel" parent="UI/MutationContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 14.0
+offset_right = -36.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_ib4ge")
+
+[node name="Label2" type="Label" parent="UI/MutationContainer/Anesthesia_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/MutationContainer/Anesthesia_Button"]
+z_index = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/MutationContainer"]
+layout_mode = 2
+text = "Centrum ulepszeń"
+
+[node name="BuilderContainer" type="GridContainer" parent="UI"]
+visible = false
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -282.0
+offset_top = -320.0
+offset_right = -6.0
+offset_bottom = -44.0
+grow_horizontal = 0
+grow_vertical = 0
+columns = 2
+
+[node name="Barracks_Button" type="TextureButton" parent="UI/BuilderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("8_4ldrx")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="UI/BuilderContainer/Barracks_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/BuilderContainer/Barracks_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Uprade_Button" type="TextureButton" parent="UI/BuilderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("9_n0ghq")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/BuilderContainer/Uprade_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label2" type="Label" parent="UI/BuilderContainer/Uprade_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Tower_Button" type="TextureButton" parent="UI/BuilderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture_normal = ExtResource("18_t2otu")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="Label2" type="Label" parent="UI/BuilderContainer/Tower_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.972483, 1.01286)
+
+[node name="Label" type="Label" parent="UI/BuilderContainer/Tower_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Anesthesia_Button" type="Panel" parent="UI/BuilderContainer"]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_nfvs1")
+
+[node name="Label2" type="Label" parent="UI/BuilderContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="UI/BuilderContainer/Anesthesia_Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="bottom_screen" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -304.0
+offset_right = 800.0
+offset_bottom = -4.0
+grow_vertical = 0
+size_flags_stretch_ratio = 0.35
+mouse_filter = 2
+
+[node name="HeatBar" type="TextureProgressBar" parent="UI"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = -16.0
+offset_right = 3817.0
+offset_bottom = 2844.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.138104, 0.0811612)
+size_flags_horizontal = 0
+value = 100.0
+fill_mode = 3
+texture_under = ExtResource("21_otvtj")
+texture_progress = ExtResource("22_uajox")
+script = ExtResource("23_q064u")
+
+[node name="Label" type="Label" parent="UI/HeatBar"]
+layout_mode = 0
+offset_left = -14.4818
+offset_top = 591.416
+offset_right = 124.518
+offset_bottom = 614.416
+scale = Vector2(2.93401, 10.3651)
+text = "Wskaźnik zatrucia"
+
+[node name="Gold" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 904.0
+offset_top = 24.0
+offset_right = 944.0
+offset_bottom = 64.0
+scale = Vector2(3.35577, 1.07939)
+script = ExtResource("13_rk7rw")
+
+[node name="ResourcesLabel" type="Label" parent="UI/Gold"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Panel" parent="UI" instance=ExtResource("15_lo8y0")]
+visible = false
+
+[node name="Plot" parent="." instance=ExtResource("16_hcgvh")]
+position = Vector2(-997, -425)
+
+[connection signal="pressed" from="UI/BuilderContainer/Barracks_Button" to="World" method="building_spawn" binds= [1]]
+[connection signal="pressed" from="UI/BuilderContainer/Uprade_Button" to="World" method="building_spawn" binds= [2]]
+[connection signal="pressed" from="UI/BuilderContainer/Tower_Button" to="World" method="building_spawn" binds= [3]]

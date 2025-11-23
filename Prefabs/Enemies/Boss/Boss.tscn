@@ -1,0 +1,84 @@
+[gd_scene load_steps=12 format=3 uid="uid://cpoo4lg1gk54p"]
+
+[ext_resource type="Script" path="res://Prefabs/Enemies/Boss/boss.gd" id="1_x83g3"]
+[ext_resource type="Texture2D" uid="uid://kidr0vcb228r" path="res://Resources/Sprites/Enemies/rts__1_-removebg-preview.png" id="2_4iskp"]
+[ext_resource type="Script" path="res://Prefabs/Enemies/Enemy/detect_enemy.gd" id="3_djp12"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pnuk1"]
+radius = 8.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hm8gn"]
+atlas = ExtResource("2_4iskp")
+region = Rect2(100, 40, 134, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wfb0c"]
+atlas = ExtResource("2_4iskp")
+region = Rect2(234, 40, 134, 264)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mugpk"]
+atlas = ExtResource("2_4iskp")
+region = Rect2(368, 40, 134, 264)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_esf8v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hm8gn")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wfb0c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mugpk")
+}],
+"loop": true,
+"name": &"running",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ng6ig"]
+height = 242.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tseyp"]
+bg_color = Color(0.32045, 3.06834e-07, 1.20327e-07, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xlkxv"]
+bg_color = Color(0.794399, 2.26215e-06, 0, 1)
+
+[node name="Enemy" type="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
+collision_mask = 2
+wall_min_slide_angle = 0.0
+script = ExtResource("1_x83g3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(10.32, 16.9331)
+shape = SubResource("CircleShape2D_pnuk1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_esf8v")
+animation = &"idle"
+
+[node name="DetectEnemy" type="Area2D" parent="."]
+scale = Vector2(1.04, 1)
+script = ExtResource("3_djp12")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectEnemy"]
+scale = Vector2(6.76, 1)
+shape = SubResource("CapsuleShape2D_ng6ig")
+
+[node name="hpBar" type="ProgressBar" parent="."]
+z_index = 1
+offset_left = -65.0
+offset_top = -108.0
+offset_right = 64.0
+offset_bottom = -103.0
+theme_override_styles/background = SubResource("StyleBoxFlat_tseyp")
+theme_override_styles/fill = SubResource("StyleBoxFlat_xlkxv")
+value = 100.0
+show_percentage = false

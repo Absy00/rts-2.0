@@ -1,0 +1,95 @@
+[gd_scene load_steps=14 format=3 uid="uid://duh2nomvgtjsr"]
+
+[ext_resource type="Texture2D" uid="uid://j0sfy5blud1t" path="res://Resources/Sprites/Buildings/Barracks/Illustration2.png" id="1_gwukm"]
+[ext_resource type="Texture2D" uid="uid://bw2jgix28dt77" path="res://Resources/Sprites/Buildings/Barracks/damage 1 szkic2.png" id="2_xsvys"]
+[ext_resource type="Texture2D" uid="uid://bcgdc4b6l4inh" path="res://Resources/Sprites/Buildings/Barracks/damage 2.png" id="3_60qdv"]
+[ext_resource type="Texture2D" uid="uid://ce4mkx8yrktdf" path="res://Resources/Sprites/Buildings/Barracks/Illustration19.png" id="4_i73i6"]
+[ext_resource type="Script" path="res://scripts/main_player_building.gd" id="5_ag00w"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bfg1q"]
+atlas = ExtResource("1_gwukm")
+region = Rect2(0, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x5u7o"]
+atlas = ExtResource("2_xsvys")
+region = Rect2(0, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4lcoo"]
+atlas = ExtResource("3_60qdv")
+region = Rect2(0, 0, 2480, 3508)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3jwha"]
+atlas = ExtResource("4_i73i6")
+region = Rect2(0, 0, 2480, 3508)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0ct3v"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bfg1q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x5u7o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4lcoo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3jwha")
+}],
+"loop": true,
+"name": &"Barracks",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n5ihy"]
+size = Vector2(452.59, 786.427)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_satf6"]
+bg_color = Color(0.340909, 0.0138814, 0.00388264, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_byfq2"]
+bg_color = Color(0.183012, 0.61013, 0.327878, 1)
+
+[node name="Barracks" type="AnimatedSprite2D"]
+scale = Vector2(0.05, 0.05)
+sprite_frames = SubResource("SpriteFrames_0ct3v")
+animation = &"Barracks"
+script = ExtResource("5_ag00w")
+building_index = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="."]
+position = Vector2(20, -40)
+scale = Vector2(2, 2)
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D"]
+position = Vector2(-15.1805, -60)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_n5ihy")
+disabled = true
+
+[node name="hpBar" type="ProgressBar" parent="."]
+offset_left = -1120.0
+offset_top = -1920.0
+offset_right = 280.0
+offset_bottom = -1840.0
+scale = Vector2(2, 2)
+theme_override_styles/background = SubResource("StyleBoxFlat_satf6")
+theme_override_styles/fill = SubResource("StyleBoxFlat_byfq2")
+value = 100.0
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(20, -40)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(17.4097, 6.42746)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_n5ihy")
+
+[node name="SpawnPoint" type="Node2D" parent="."]
+position = Vector2(1.13687e-13, 2720)
+scale = Vector2(2, 2)
+
+[connection signal="input_event" from="Area2D" to="." method="_on_area_input_event"]

@@ -1,0 +1,180 @@
+[gd_scene load_steps=15 format=3 uid="uid://4mb0hugveq77"]
+
+[ext_resource type="Script" path="res://Prefabs/Menus/story.gd" id="1_low3o"]
+[ext_resource type="Texture2D" uid="uid://bnusnt02cx2y" path="res://Resources/Sprites/UI/ui_assets/tlo .png" id="2_aa8n7"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_pguaj"]
+[ext_resource type="Texture2D" uid="uid://5dup4wodsd4d" path="res://Resources/Sprites/Buildings/Hall/building.png" id="4_lpcaw"]
+[ext_resource type="Texture2D" uid="uid://j0sfy5blud1t" path="res://Resources/Sprites/Buildings/Barracks/Illustration2.png" id="5_tdvt4"]
+[ext_resource type="Texture2D" uid="uid://cs5jop5p3yn17" path="res://Resources/Sprites/Buildings/Upgrade/zielone1.png" id="6_gwfu8"]
+[ext_resource type="Texture2D" uid="uid://d2jgecx0xu0l6" path="res://Resources/Sprites/Buildings/Tower/oko1.png" id="7_p1e88"]
+[ext_resource type="Texture2D" uid="uid://cuu3k5xdtvqv7" path="res://Resources/Sprites/Enemies_Buildings/Enemy_Tower/wieza1.png" id="8_tf84a"]
+[ext_resource type="Texture2D" uid="uid://ddqy5a6agoop3" path="res://Resources/Sprites/Enemies/woz.png" id="9_0jjps"]
+[ext_resource type="Texture2D" uid="uid://dhqfjbrfkhfg" path="res://Resources/Sprites/Buildings/Capture/skała.png" id="10_gxjxn"]
+[ext_resource type="Texture2D" uid="uid://c4xx66elxp6gm" path="res://Resources/Sprites/Buildings/Mine/nie pamietam co to.png" id="11_d5bqi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("3_pguaj")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("3_pguaj")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("3_pguaj")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_low3o")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_aa8n7")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 761.0
+offset_top = 32.0
+offset_right = 1571.0
+offset_bottom = 595.0
+scale = Vector2(1.07348, 0.993077)
+text = "Katedra
+W czasach świetności królestwa katedry były centrami nauki i rozwoju. Największą z nich wzniesiono w świętym mieście Mirt.
+Składano w nich ofiary z rzadkich metali i kryształów, sublimowanych w specjalnych piecach – im trudniejszy w obróbce materiał, tym większa łaska spływała na wiernych.
+Po wybuchu plagi rzadkie materiały stały się niedostępne, ofiary stawały się coraz skromniejsze, a łaski bogini niemal ustały. W oblężonych miastach katedry były ostatnią linią obrony, lecz po ich upadku stawały się masowymi grobami i siedliskami nowych mutacji.
+Na placu w stolicy ustawiono tablicę z nazwami wszystkich upadłych katedr, uzupełnianą każdego dnia.
+„O, Bogini, wybacz nam, że opuściliśmy Twój dom. Śmierć dziś to łaska, której nie jesteśmy godni za to, co uczyniliśmy. Prowadź nas ku odkupieniu i broń nas od mutacji. Dzieci Twoje błagają o łaskę.”
+ — Lament wiernych po upadku Wielkiej Katedry w Mirt
+
+Kamienica
+Podstawowy typ budynku mieszkalnego w królestwie. Wszystkie powstawały według jednego planu: długie korytarze, wygodne mieszkania i plac przed wejściem. Po wybuchu plagi zamieniano je w twierdze, które teoretycznie mogły bronić się latami – w praktyce padały jedna po drugiej.
+Po rzezi w kamienicy stawała się ona siedliskiem mutantów i śmiertelną pułapką dla uciekinierów.
+„Kiedyś ostoja ludzkości, podstawa cywilizacji. Dziś – zabójcza pułapka i gniazdo mutacji. Mnie osobiście bawi, że tak się to potoczyło.”
+ — Rozważania Gurda Mądrego
+Chata Mutacji (budynek do mutacji)
+Kontrolowanie mutacji to niezwykle trudny i ryzykowny proces – jej istotą jest chaos, dlatego do jej ujarzmienia potrzebne są spokój i odrobina szczęścia. Takim miejscem, w którym można próbować okiełznać ten żywioł, jest chata mutacji. Nadużywanie lub pośpiech niemal zawsze prowadzą do tragedii, dlatego zajmują się tym jedynie bardziej inteligentne spośród mutantów.
+„Od początku zarazy próbuję zrozumieć te stwory. Te budowle pozwalają dostrzec więcej, ale wciąż czuję się jak dziecko we mgle.” – zapiski nieznanego badacza
+
+Wieża (ludzka i mutantów)
+Wieże strażnicze służą do rozpoznawania przeciwnika oraz obrony bazy. Stanowią ostatnią linię obrony obu frakcji – chronią budynki oraz pracowników przed niespodziewanymi atakami.
+Ludzkie wieże korzystają z błogosławieństw bogini oraz broni konwencjonalnej, natomiast wieże mutantów wykorzystują biomasę, wystrzeliwując żrące płyny.
+„Wolę być tu, niż na dole. Na dole musiałbym walczyć, a tu tylko siedzę i obserwuję.” – strachliwy strażnik
+Wóz Bojowy
+Pojazdy te były używane jeszcze przed zjednoczeniem królestwa. Taktyka polegająca na tworzeniu muru z wozów, połączonych łańcuchami, okazała się niezwykle skuteczna w walce z falami mutantów.
+Twarde, nabite kolcami ściany rozbijały przeciwnika, a mobilność wozów pozwalała szybko reagować. Załoga korzystała z każdej możliwej broni – od włóczni i mieczy, po kusze i miotacze ognia.
+Bez wozów bojowych Wielka Ewakuacja nie byłaby możliwa.
+„Proste i zabójcze. Zwykły wóz z dziurami na broń – niby nic, ale bez niego wszyscy już dawno biegali byśmy z pięcioma rękami i ośmioma nogami.”
+ — Sierżant Ulra
+
+Kopalnie Biomasy – Biomasa pojawiła się wraz z początkiem plagi. Jej pochodzenie i właściwości wciąż pozostają tajemnicą. Wiadomo jednak, że mutacje instynktownie dążą do pozyskania tej substancji. Niektórzy uczeni zastanawiają się, czy Biomasa może być lekarstwem na mutacje, czy też wręcz przeciwnie – ich przyczyną.
+
+Kluczowy punkt bitwy – To najważniejsze miejsce na mapie. Jego kontrola jest kluczem do zwycięstwa. Aby wygrać, sojusznicze jednostki muszą utrzymać się w pobliżu punktu przez 15 minut.
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1149.0
+offset_top = 823.0
+offset_right = 1197.0
+offset_bottom = 864.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Wróć
+"
+
+[node name="TextureRect2" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1640.0
+offset_top = 11.0
+offset_right = 4121.0
+offset_bottom = 3307.0
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("4_lpcaw")
+
+[node name="TextureRect3" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1641.0
+offset_top = 114.0
+offset_right = 4121.0
+offset_bottom = 3622.0
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("5_tdvt4")
+
+[node name="TextureRect4" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1644.0
+offset_top = 226.0
+offset_right = 5152.0
+offset_bottom = 5187.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("6_gwfu8")
+
+[node name="TextureRect5" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1645.0
+offset_top = 292.0
+offset_right = 5153.0
+offset_bottom = 5253.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("7_p1e88")
+
+[node name="TextureRect6" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1646.0
+offset_top = 390.0
+offset_right = 5154.0
+offset_bottom = 5351.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("8_tf84a")
+
+[node name="TextureRect7" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1647.0
+offset_top = 468.0
+offset_right = 3087.0
+offset_bottom = 1368.0
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("9_0jjps")
+
+[node name="TextureRect8" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1634.0
+offset_top = 550.0
+offset_right = 6595.0
+offset_bottom = 4058.0
+scale = Vector2(0.02, 0.02)
+texture = ExtResource("10_gxjxn")
+
+[node name="TextureRect9" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1632.0
+offset_top = 498.0
+offset_right = 5140.0
+offset_bottom = 2978.0
+scale = Vector2(0.03, 0.03)
+texture = ExtResource("11_d5bqi")
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3 uid="uid://d4lnm23mvt6mq"]
+
+[ext_resource type="Script" path="res://Prefabs/Menus/win.gd" id="1_bgknj"]
+[ext_resource type="Texture2D" uid="uid://ck6hjohn15wum" path="res://Resources/Sprites/Plot/birkart.png" id="2_8l00y"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_oadsn"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hly62"]
+texture = ExtResource("3_oadsn")
+region_rect = Rect2(1446.45, 1171.66, 637.875, 136.688)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q2gtr"]
+texture = ExtResource("3_oadsn")
+region_rect = Rect2(1446.45, 1171.66, 637.875, 136.688)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1qsfm"]
+texture = ExtResource("3_oadsn")
+region_rect = Rect2(1446.45, 1171.66, 637.875, 136.688)
+
+[node name="Lost" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bgknj")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -2.0
+offset_right = 2356.0
+offset_bottom = 1830.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_8l00y")
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="TextureRect"]
+layout_mode = 0
+offset_left = 22.449
+offset_top = 1582.93
+offset_right = 1179.45
+offset_bottom = 2233.93
+scale = Vector2(1.66584, 1.33516)
+theme_override_colors/font_selected_color = Color(0.223086, 0.135957, 0.0448913, 1)
+theme_override_colors/font_shadow_color = Color(0.382366, 0.15539, 0.0188371, 1)
+theme_override_font_sizes/normal_font_size = 75
+text = "Birkart:
+„Wszystko przepadło… Cały mój plan, wszystkie te lata przygotowań — na nic. Smarkula okazała się silniejsza, niż sądziłem. Zdołała wyrwać się z okrążenia… a nawet przejść do kontrataku. Teraz szturmują mury mojej twierdzy. Nie ma już nadziei. Słyszę ich kroki nic mi już nie zostało, ale to ja będę panem mojej śmierci. “
+"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="."]
+layout_mode = 0
+offset_left = 1262.0
+offset_top = 173.0
+offset_right = 2419.0
+offset_bottom = 824.0
+theme_override_colors/font_selected_color = Color(0.223086, 0.135957, 0.0448913, 1)
+theme_override_colors/font_shadow_color = Color(0.382366, 0.15539, 0.0188371, 1)
+theme_override_font_sizes/normal_font_size = 75
+text = "Klęska!"
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1331.0
+offset_top = 813.0
+offset_right = 1416.0
+offset_bottom = 854.0
+scale = Vector2(3.95181, 3.75737)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_hly62")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_q2gtr")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1qsfm")
+text = "Koniec gry!
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

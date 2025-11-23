@@ -1,0 +1,77 @@
+[gd_scene load_steps=7 format=3 uid="uid://cyxhix6tcdjcj"]
+
+[ext_resource type="Script" path="res://Prefabs/Story/Notes/hub_3.gd" id="1_lotli"]
+[ext_resource type="Texture2D" uid="uid://byn3pg7kyr4bu" path="res://Resources/Sprites/Plot/536405211_1071909401362500_5841047102926166149_n.jpg" id="2_nsk0h"]
+[ext_resource type="Texture2D" uid="uid://bnysn4ynt0wba" path="res://Resources/Sprites/UI/ui_assets/ui (1).png" id="3_8i353"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d14mu"]
+texture = ExtResource("3_8i353")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_to6la"]
+texture = ExtResource("3_8i353")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5kbub"]
+texture = ExtResource("3_8i353")
+region_rect = Rect2(1354.31, 1137.59, 808.734, 216.422)
+
+[node name="Story" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lotli")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.0
+offset_right = 2356.0
+offset_bottom = 1833.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.49, 0.41)
+texture = ExtResource("2_nsk0h")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 0
+offset_left = 1583.0
+offset_top = 903.0
+offset_right = 1631.0
+offset_bottom = 949.0
+scale = Vector2(2, 2)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/hover = SubResource("StyleBoxTexture_d14mu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_to6la")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5kbub")
+text = "Dalej
+
+"
+
+[node name="RichTextLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 304.0
+offset_right = 1141.0
+offset_bottom = 867.0
+scale = Vector2(1.30452, 3.81125)
+text = "Birkart: Jak się czuje nasz gość?
+Kwatermistrz Sul: Nie jest zachwycony sytuacją, ale zaprzestał prób ucieczki.
+Birkart: Włos z głowy nie może mu spaść, pamiętaj o tym. Jeśli zauważę choćby zadrapanie, odpowiesz głową.
+Kwatermistrz Sul: Oczywiście, panie.
+Birkart: Jeszcze jedno – jak wyglądają runy ochronne?
+Kwatermistrz Sul: Nienaruszone. Twój rytuał się udał i nie widać, żeby mutacje nękały księcia. Runy spełniają swoje funkcje.
+Birkart: Bardzo dobrze.
+"
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Back" to="." method="_on_back_pressed"]

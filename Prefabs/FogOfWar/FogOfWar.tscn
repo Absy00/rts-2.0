@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bltyc1am6lrek"]
+
+[ext_resource type="Script" path="res://Prefabs/FogOfWar/fogow.gd" id="1_afmxp"]
+
+[node name="FogOfWar" type="Node2D"]
+z_index = 4096
+z_as_relative = false
+position = Vector2(0.00012207, 0.00012207)
+script = ExtResource("1_afmxp")
